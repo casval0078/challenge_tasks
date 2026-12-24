@@ -1,20 +1,34 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Midnight Challenge</title>
 <style>
-:root{--bg:#0b080a;--panel:#171014;--wine:#7d1738;--wine2:#a42a50;--gold:#d7b56d;--text:#f7efe7;--muted:#ad9da3}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 50% 0,#321321 0,#130c10 38%,#080708 100%);font-family:Georgia,"Times New Roman",serif}.wrap{width:min(760px,92%);margin:auto;padding:28px 0 50px}.brand{text-align:center;letter-spacing:.22em;color:var(--gold);font:12px Arial;text-transform:uppercase}.brand h1{margin:8px 0 4px;font:400 clamp(34px,8vw,58px) Georgia;letter-spacing:.08em}.sub{text-align:center;color:var(--muted);font:13px/1.8 Arial}.stats{display:flex;justify-content:center;gap:12px;margin:25px 0}.stat{background:#171014dd;border:1px solid #d7b56d40;border-radius:14px;padding:12px 22px;text-align:center}.num{display:block;color:var(--gold);font-size:26px}.lbl{font:10px Arial;color:var(--muted);letter-spacing:.12em}.wheelbox{margin:24px auto;padding:22px;background:linear-gradient(145deg,#21161df0,#0c090bf5);border:1px solid #d7b56d47;border-radius:24px;box-shadow:0 20px 70px #000}.pointer{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:28px solid var(--gold);margin:-3px auto 0;position:relative;z-index:2;filter:drop-shadow(0 3px 5px #000)}.wheel{width:min(390px,72vw);aspect-ratio:1;margin:auto;border-radius:50%;background:conic-gradient(#4d0d24 0 12.5%,#24131b 12.5% 25%,#701633 25% 37.5%,#24131b 37.5% 50%,#4d0d24 50% 62.5%,#24131b 62.5% 75%,#701633 75% 87.5%,#24131b 87.5%);border:8px solid #c49f5c;box-shadow:inset 0 0 0 2px #38252a,0 0 45px #a42a5040;transition:transform 4.8s cubic-bezier(.12,.78,.13,1)}button{font:600 14px Arial;letter-spacing:.06em;border:0;border-radius:999px;padding:15px 28px;cursor:pointer}.spin{display:block;margin:25px auto 0;background:linear-gradient(135deg,var(--wine2),var(--wine));color:#fff}.spin:disabled{opacity:.45;cursor:not-allowed}.result{margin-top:24px;background:#0f0a0de8;border:1px solid #d7b56d57;border-radius:20px;padding:28px;text-align:center;display:none}.result.show{display:block}.eyebrow{color:var(--gold);font:11px Arial;letter-spacing:.18em;text-transform:uppercase}.task{font-size:clamp(22px,5vw,34px);line-height:1.55;margin:15px auto;max-width:620px}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.done{background:#c7a65f;color:#171014}.carry{background:#2b2025;color:#eee;border:1px solid #604650}.xbtn{background:#111;color:#fff;border:1px solid #555}.note{color:var(--muted);font:12px/1.7 Arial;margin-top:16px}.msg{text-align:center;color:var(--gold);margin-top:18px;font:13px Arial}
-</style></head><body><main class="wrap">
-<div class="brand">Midnight Challenge</div><h1>THE ROULETTE</h1><div class="sub">今夜のチャレンジを、運に委ねる。</div>
-<div class="stats"><div class="stat"><span id="remaining" class="num">—</span><span class="lbl">REMAINING</span></div><div class="stat"><span id="completed" class="num">—</span><span class="lbl">COMPLETED</span></div></div>
-<div class="wheelbox"><div class="pointer"></div><div id="wheel" class="wheel"></div><button id="spin" class="spin" disabled>読み込み中…</button></div><div id="msg" class="msg"></div>
-<section id="result" class="result"><div class="eyebrow">Tonight's Challenge</div><div id="task" class="task"></div><div class="actions"><button class="done" id="done">達成した</button><button class="carry" id="carry">今回は未達成</button><button class="xbtn" id="share">𝕏で達成報告</button></div><div class="note">未達成のお題はそのまま次回へ。達成したお題は次回の抽選から外れます。</div></section>
-</main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#3a1724,#160b10 42%,#080607 100%);color:#f7ead7;font-family:Georgia,"Yu Mincho",serif}
+.wrap{max-width:760px;margin:auto;padding:28px 18px 50px}h1{text-align:center;letter-spacing:.12em;font-size:clamp(28px,7vw,48px);margin:12px 0 4px}.sub{text-align:center;color:#c9ad8b;margin-bottom:28px}
+.panel{border:1px solid #76532e;background:linear-gradient(145deg,rgba(42,20,27,.95),rgba(15,9,12,.96));box-shadow:0 14px 40px #0008;border-radius:18px;padding:24px}
+.stats{display:flex;gap:12px;justify-content:center;margin-bottom:22px}.stat{flex:1;text-align:center;border:1px solid #5d4328;border-radius:12px;padding:12px;background:#100b0d}.num{font-size:28px;color:#e7c27c;font-weight:bold}.label{font-size:12px;color:#bda78c}
+.roulette{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #8b6332;border-radius:16px;padding:24px;background:radial-gradient(circle,#3b1b25,#120b0e 70%);margin-bottom:20px}.roulette .text{font-size:clamp(22px,5vw,34px);line-height:1.6}
+button{width:100%;border:0;border-radius:12px;padding:15px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}.primary{background:linear-gradient(135deg,#b98a3b,#e4c276);color:#180f0a}.success{background:#6e9b63;color:white}.danger{background:#5b252e;color:#fff}.xbtn{background:#111;color:#fff;border:1px solid #555}button:disabled{opacity:.5;cursor:not-allowed}
+#result{display:none}.small{font-size:12px;color:#aa9887;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>MIDNIGHT CHALLENGE</h1><div class="sub">今夜の課題を、ひとつ。</div>
+<div class="panel">
+<div class="stats"><div class="stat"><div class="num" id="remaining">-</div><div class="label">残りのお題</div></div><div class="stat"><div class="num" id="completed">-</div><div class="label">達成済み</div></div></div>
+<div id="roulette" class="roulette"><div class="text">STARTを押して<br>今夜のお題を決める</div></div>
+<button id="startBtn" class="primary">ルーレットを回す</button>
+<div id="result"><button id="doneBtn" class="success">達成した</button><button id="skipBtn" class="danger">未達成（次回へ持越し）</button><button id="shareBtn" class="xbtn">Xで達成報告</button></div>
+<div class="small">達成したお題は次回以降のルーレットから除外されます。</div>
+</div></div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getFirestore,collection,getDocs,query,where,orderBy,doc,updateDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getFirestore,collection,getDocs,query,where,doc,updateDoc,getCountFromServer} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 /* Firebase Console > Project settings > Your apps から取得 */
 const firebaseConfig={
@@ -25,28 +39,42 @@ const firebaseConfig={
   messagingSenderId:"628942839483",
   appId:"1:628942839483:web:05d0cfcef956d7f414939e"
 };
-const app=initializeApp(firebaseConfig),db=getFirestore(app);
-let pool=[],current=null,spinning=false;const $=id=>document.getElementById(id);
-function msg(s){$("msg").textContent=s}
-async function load(){
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+let tasks=[],current=null,busy=false;
+const roulette=document.getElementById("roulette"),startBtn=document.getElementById("startBtn"),result=document.getElementById("result");
+const doneBtn=document.getElementById("doneBtn"),skipBtn=document.getElementById("skipBtn"),shareBtn=document.getElementById("shareBtn");
+
+async function init(){
+ try{await signInAnonymously(auth);await refresh();}
+ catch(e){console.error(e);roulette.innerHTML='<div class="text">Firebaseの設定または<br>Authenticationの匿名ログイン設定を確認してください。</div>';}
+}
+async function refresh(){
+ const q=query(collection(db,"challenge_tasks"),where("completed","==",false));
+ const snap=await getDocs(q);tasks=snap.docs.map(d=>({id:d.id,...d.data()}));
+ const done=await getCountFromServer(query(collection(db,"challenge_tasks"),where("completed","==",true)));
+ document.getElementById("remaining").textContent=tasks.length;
+ document.getElementById("completed").textContent=done.data().count;
+}
+function buttons(disabled){startBtn.disabled=disabled;doneBtn.disabled=disabled;skipBtn.disabled=disabled;shareBtn.disabled=disabled;}
+
+startBtn.onclick=async()=>{
+ if(busy)return;busy=true;buttons(true);result.style.display="none";await refresh();
+ if(!tasks.length){roulette.querySelector(".text").innerHTML="すべてのお題を達成しました。<br>お疲れさまでした。";busy=false;return;}
+ for(let i=0;i<14;i++){roulette.querySelector(".text").textContent=tasks[Math.floor(Math.random()*tasks.length)].text;await new Promise(r=>setTimeout(r,70+i*10));}
+ current=tasks[Math.floor(Math.random()*tasks.length)];
+ roulette.querySelector(".text").textContent=current.text;result.style.display="block";startBtn.disabled=true;busy=false;
+};
+
+doneBtn.onclick=async()=>{
+ if(!current||busy)return;busy=true;buttons(true);
  try{
-  const q=query(collection(db,"challenge_tasks"),where("completed","==",false),orderBy("createdAt","asc"));
-  const snap=await getDocs(q);pool=snap.docs.map(d=>({id:d.id,...d.data()}));
-  const all=await getDocs(collection(db,"challenge_tasks"));let done=0;all.forEach(d=>{if(d.data().completed)done++});
-  $("remaining").textContent=pool.length;$("completed").textContent=done;
-  $("spin").disabled=pool.length===0;$("spin").textContent=pool.length?"SPIN THE WHEEL":"ALL CLEAR";
-  if(!pool.length)msg("すべてのチャレンジを達成しました。");
- }catch(e){console.error(e);msg("課題の読み込みに失敗しました。Firebase設定・Firestoreルールを確認してください。")}
-}
-async function spin(){
- if(spinning||!pool.length)return;spinning=true;$("spin").disabled=true;$("result").classList.remove("show");msg("");
- const index=Math.floor(Math.random()*pool.length),turns=5+Math.floor(Math.random()*3);
- $("wheel").style.transform=`rotate(${turns*360+index*47}deg)`;
- setTimeout(()=>{current=pool[index];$("task").textContent=current.text;$("result").classList.add("show");spinning=false;$("spin").disabled=false},4900);
-}
-$("spin").onclick=spin;
-$("done").onclick=async()=>{if(!current)return;$("done").disabled=true;try{await updateDoc(doc(db,"challenge_tasks",current.id),{completed:true,completedAt:new Date()});current=null;$("result").classList.remove("show");await load()}catch(e){console.error(e);msg("達成記録に失敗しました。")}finally{$("done").disabled=false}};
-$("carry").onclick=()=>{current=null;$("result").classList.remove("show")};
-$("share").onclick=()=>{if(!current)return;const t=`「${current.text}」を達成しました。 #MidnightChallenge`;window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener")};
-load();
-</script></body></html>
+  await updateDoc(doc(db,"challenge_tasks",current.id),{completed:true,completedAt:new Date()});
+  roulette.querySelector(".text").textContent="達成しました。";current=null;result.style.display="none";await refresh();startBtn.disabled=false;
+ }catch(e){console.error(e);alert("達成状態の保存に失敗しました。Firebaseの設定を確認してください。");buttons(false);startBtn.disabled=false;}
+ busy=false;
+};
+skipBtn.onclick=()=>{current=null;result.style.display="none";roulette.querySelector(".text").textContent="次回へ持ち越しました。";startBtn.disabled=false;};
+shareBtn.onclick=()=>{if(!current)return;const t="Midnight Challengeのお題「"+current.text+"」を達成しました。";window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener");};
+init();
+</script>
+</body></html>
