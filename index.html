@@ -18,12 +18,12 @@ import {getFirestore,collection,getDocs,query,where,orderBy,doc,updateDoc} from 
 
 /* Firebase Console > Project settings > Your apps から取得 */
 const firebaseConfig={
-  apiKey:"YOUR_API_KEY",
-  authDomain:"YOUR_PROJECT.firebaseapp.com",
-  projectId:"YOUR_PROJECT_ID",
-  storageBucket:"YOUR_PROJECT.appspot.com",
-  messagingSenderId:"YOUR_MESSAGING_SENDER_ID",
-  appId:"YOUR_APP_ID"
+  apiKey:"AIzaSyAUHmqwtxOtGmtC1aZfCO-G4ZhNmN5vI4o",
+  authDomain:"challengetasks-30392.firebaseapp.com",
+  projectId:"challengetasks-30392",
+  storageBucket:"challengetasks-30392.firebasestorage.app",
+  messagingSenderId:"628942839483",
+  appId:"1:628942839483:web:05d0cfcef956d7f414939e"
 };
 const app=initializeApp(firebaseConfig),db=getFirestore(app);
 let pool=[],current=null,spinning=false;const $=id=>document.getElementById(id);
