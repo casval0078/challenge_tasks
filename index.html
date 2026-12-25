@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Midnight Challenge</title>
+<title>Masochism Challenge</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#3a1724,#160b10 42%,#080607 100%);color:#f7ead7;font-family:Georgia,"Yu Mincho",serif}
 .wrap{max-width:760px;margin:auto;padding:28px 18px 50px}h1{text-align:center;letter-spacing:.12em;font-size:clamp(28px,7vw,48px);margin:12px 0 4px}.sub{text-align:center;color:#c9ad8b;margin-bottom:28px}
@@ -16,10 +16,10 @@ button{width:100%;border:0;border-radius:12px;padding:15px 18px;font-size:16px;f
 </head>
 <body>
 <div class="wrap">
-<h1>MIDNIGHT CHALLENGE</h1><div class="sub">今夜の課題を、ひとつ。</div>
+<h1>Masochism Challenge</h1><div class="sub">今回の課題を</div>
 <div class="panel">
 <div class="stats"><div class="stat"><div class="num" id="remaining">-</div><div class="label">残りのお題</div></div><div class="stat"><div class="num" id="completed">-</div><div class="label">達成済み</div></div></div>
-<div id="roulette" class="roulette"><div class="text">STARTを押して<br>今夜のお題を決める</div></div>
+<div id="roulette" class="roulette"><div class="text">STARTを押して<br>今回のお題を決める</div></div>
 <button id="startBtn" class="primary">ルーレットを回す</button>
 <div id="result"><button id="doneBtn" class="success">達成した</button><button id="skipBtn" class="danger">未達成（次回へ持越し）</button><button id="shareBtn" class="xbtn">Xで達成報告</button></div>
 <div class="small">達成したお題は次回以降のルーレットから除外されます。</div>
@@ -137,7 +137,7 @@ skipBtn.onclick=()=>{
 shareBtn.onclick=()=>{
  if(!current||busy)return;
 
- const t="Midnight Challengeのお題「"+current.text+"」を達成しました。";
+ const t="Masochism Challengeのお題「"+current.text+"」を達成しました。";
  window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener");
 };
 init();
