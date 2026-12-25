@@ -58,23 +58,88 @@ async function refresh(){
 function buttons(disabled){startBtn.disabled=disabled;doneBtn.disabled=disabled;skipBtn.disabled=disabled;shareBtn.disabled=disabled;}
 
 startBtn.onclick=async()=>{
- if(busy)return;busy=true;buttons(true);result.style.display="none";await refresh();
- if(!tasks.length){roulette.querySelector(".text").innerHTML="すべてのお題を達成しました。<br>お疲れさまでした。";busy=false;return;}
- for(let i=0;i<14;i++){roulette.querySelector(".text").textContent=tasks[Math.floor(Math.random()*tasks.length)].text;await new Promise(r=>setTimeout(r,70+i*10));}
- current=tasks[Math.floor(Math.random()*tasks.length)];
- roulette.querySelector(".text").textContent=current.text;result.style.display="block";startBtn.disabled=true;busy=false;
+ if(busy)return;
+ busy=true;
+ startBtn.disabled=true;
+ doneBtn.disabled=true;
+ skipBtn.disabled=true;
+ shareBtn.disabled=true;
+ result.style.display="none";
+
+ try{
+  await refresh();
+  if(!tasks.length){
+   roulette.querySelector(".text").innerHTML="すべてのお題を達成しました。<br>お疲れさまでした。";
+   return;
+  }
+
+  for(let i=0;i<14;i++){
+   roulette.querySelector(".text").textContent=tasks[Math.floor(Math.random()*tasks.length)].text;
+   await new Promise(r=>setTimeout(r,70+i*10));
+  }
+
+  current=tasks[Math.floor(Math.random()*tasks.length)];
+  roulette.querySelector(".text").textContent=current.text;
+
+  // お題決定後は「達成」「未達成」「X」を押せるようにする
+  result.style.display="block";
+  doneBtn.disabled=false;
+  skipBtn.disabled=false;
+  shareBtn.disabled=false;
+ }catch(e){
+  console.error(e);
+  roulette.querySelector(".text").innerHTML="お題の取得に失敗しました。<br>Firebaseの設定を確認してください。";
+  startBtn.disabled=false;
+ }finally{
+  busy=false;
+ }
 };
 
 doneBtn.onclick=async()=>{
- if(!current||busy)return;busy=true;buttons(true);
+ if(!current||busy)return;
+
+ busy=true;
+ doneBtn.disabled=true;
+ skipBtn.disabled=true;
+ shareBtn.disabled=true;
+
  try{
-  await updateDoc(doc(db,"challenge_tasks",current.id),{completed:true,completedAt:new Date()});
-  roulette.querySelector(".text").textContent="達成しました。";current=null;result.style.display="none";await refresh();startBtn.disabled=false;
- }catch(e){console.error(e);alert("達成状態の保存に失敗しました。Firebaseの設定を確認してください。");buttons(false);startBtn.disabled=false;}
- busy=false;
+  await updateDoc(doc(db,"challenge_tasks",current.id),{
+   completed:true,
+   completedAt:new Date()
+  });
+
+  roulette.querySelector(".text").textContent="達成しました。";
+  current=null;
+  result.style.display="none";
+  await refresh();
+  startBtn.disabled=false;
+ }catch(e){
+  console.error(e);
+  alert("達成状態の保存に失敗しました。Firebaseの設定を確認してください。");
+  doneBtn.disabled=false;
+  skipBtn.disabled=false;
+  shareBtn.disabled=false;
+ }finally{
+  busy=false;
+ }
 };
-skipBtn.onclick=()=>{current=null;result.style.display="none";roulette.querySelector(".text").textContent="次回へ持ち越しました。";startBtn.disabled=false;};
-shareBtn.onclick=()=>{if(!current)return;const t="Midnight Challengeのお題「"+current.text+"」を達成しました。";window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener");};
+
+skipBtn.onclick=()=>{
+ if(!current||busy)return;
+
+ current=null;
+ result.style.display="none";
+ roulette.querySelector(".text").textContent="次回へ持ち越しました。";
+ startBtn.disabled=false;
+};
+
+shareBtn.onclick=()=>{
+ if(!current||busy)return;
+
+ const t="Midnight Challengeのお題「"+current.text+"」を達成しました。";
+ window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(t),"_blank","noopener");
+};
 init();
 </script>
 </body></html>
